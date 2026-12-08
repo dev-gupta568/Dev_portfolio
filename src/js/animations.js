@@ -155,8 +155,16 @@ export function initAnimations() {
   });
 
   anime({
-    targets: "#marquee",
+    targets: "#marquee-right-to-left",
     translateX: ["0%", "-50%"],
+    duration: 28000,
+    easing: "linear",
+    loop: true,
+  });
+
+  anime({
+    targets: "#marquee-left-to-right",
+    translateX: ["-50%", "0%"],
     duration: 28000,
     easing: "linear",
     loop: true,
