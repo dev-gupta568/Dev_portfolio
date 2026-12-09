@@ -1,6 +1,6 @@
 import anime from "animejs";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+const API_URL = "https://dev-portfolio-2-8idi.onrender.com";
 
 export function initContact() {
   const form = document.querySelector("#contact-form");

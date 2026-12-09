@@ -26,13 +26,13 @@ Start the API from the project root:
 npm run server
 ```
 
-Vite's development proxy forwards `/api` requests to `http://localhost:3001`. Check the API with `http://localhost:3001/api/health`. The health endpoint returns `{"ok":true}` when MongoDB is reachable. If the API does not start or returns `503`, verify `MONGODB_URI`, `MONGODB_DB_NAME`, and that your MongoDB server or Atlas cluster is available.
+Check the local API with `http://localhost:3001/api/health`. The health endpoint returns `{"ok":true}` when MongoDB is reachable. If the API does not start or returns `503`, verify `MONGODB_URI`, `MONGODB_DB_NAME`, and that your MongoDB server or Atlas cluster is available. The frontend contact form sends requests directly to its configured API origin, so the API's `ALLOWED_ORIGIN` must allow the frontend origin.
 
 ## Deploy
 
 Deploy the API to a Node.js host and configure `MONGODB_URI`, `MONGODB_DB_NAME`, `PORT` (if required by the host), and `ALLOWED_ORIGIN` as server environment variables. Set `TRUST_PROXY=true` only when the API is behind a trusted reverse proxy and the deployment is not automatically detected as production.
 
-Build the static frontend with `npm run build`, then deploy `dist/` to a static host. Set `VITE_API_URL` to the public API origin at build time (for example, `https://api.example.com`). Leave it unset when the frontend and API are served from the same origin. Configure `ALLOWED_ORIGIN` to the exact public portfolio origin, such as `https://portfolio.example.com`.
+Build the static frontend with `npm run build`, then deploy `dist/` to a static host. The contact form's API origin is configured directly in `src/js/contact.js`; update that URL if the API host changes. Configure `ALLOWED_ORIGIN` to the exact public portfolio origin, such as `https://portfolio.example.com`.
 
 Do not put `MONGODB_URI` or other server secrets in a `VITE_` variable; Vite exposes `VITE_` values to browser code.
 
